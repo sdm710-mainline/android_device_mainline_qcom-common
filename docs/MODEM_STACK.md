@@ -73,7 +73,8 @@ SELinux: `rmtfs.te`, `tqftpserv.te`, `pd_mapper.te`, `qrtr.te` and
 
 `soc/<family>/product.mk` sets `vendor.qcom.modem.enable`.
 Add it for a family only after the modem stack has been tested on
-hardware of that family. Today `msm8998`, `sm6125` and `sm7150` have it.
+hardware of that family. Today `msm8916`, `msm8937`, `msm8953`, `msm8998`,
+`sdm670`, `sm6125` and `sm7150` have it.
 
 ## Not covered
 
