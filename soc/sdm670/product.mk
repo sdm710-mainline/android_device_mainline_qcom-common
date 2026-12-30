@@ -3,6 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# DSP
+PRODUCT_PACKAGES += \
+    hexagonrpcd_adsp_rootpd_phony \
+    hexagonrpcd_adsp_sensorspd_phony
+
 # Firmware
 PRODUCT_PACKAGES += \
     firmware_ath10k_WCN3990_hw1.0_board-2.bin \

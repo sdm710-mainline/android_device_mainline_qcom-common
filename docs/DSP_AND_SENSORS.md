@@ -83,6 +83,8 @@ Qualcomm part is choosing the UCM profile for the board:
 | Symptom | Check |
 |---------|-------|
 | No `/dev/fastrpc-adsp` | The ADSP remoteproc and the FastRPC driver ([REMOTEPROCS.md](REMOTEPROCS.md)) |
+| Only `/dev/fastrpc-adsp-secure` | The FastRPC node of the ADSP in the DT lacks `qcom,non-secure-domain`. The rc files and the SELinux label use `/dev/fastrpc-adsp` |
+| ueventd stalls for a minute once the ADSP is up | A q6 audio driver requests a file (such as an ACDB named in the DT) that is not on a direct firmware path. The sysfs fallback is served by ueventd, which is busy loading that driver |
 | `hexagonrpcd` exits | The root directory exists and is readable; SELinux (`vendor_hexagonrpcd.te`) |
 | No sensors | `libssc` backend loaded, and the `sensorspd` service is running |
 | ADSP restarts on audio use | The UCM profile; `acdb/` data |
