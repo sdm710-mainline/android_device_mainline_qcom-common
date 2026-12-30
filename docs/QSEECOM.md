@@ -26,6 +26,29 @@ service. It is only needed for downstream blobs that talk to the TEE.
 | Kernel driver | The device kernel config enables `CONFIG_QSEECOM` (and the dma-buf heaps) |
 | Blobs | The vendor tree: `qseecomd` and the trusted applications it loads |
 | Security HALs | `TARGET_SUPPORTS_HARDWARE_BACKED_SECURITY := true` when a hardware-backed keymaster and gatekeeper are used. Otherwise the common options use the software ones |
+| RPMB listener | On UFS, `librpmb_mainline` in `PRODUCT_PACKAGES` and no `vendor/lib64/librpmb.so` in the blob list, see below |
+
+## RPMB
+
+Trusted applications keep state in RPMB through the RPMB listener of
+`qseecomd`, `librpmb.so`, for example the QTI gatekeeper its records.
+Without RPMB, gatekeeper enroll fails (QTI HAL: `enroll_legacy ...
+resp->status: -30`) and the lock screen stays at Swipe.
+
+The vendor `librpmb.so` does not work on a mainline kernel:
+
+- It takes the storage type from the target of the
+  `/dev/block/bootdevice` link, which is a directory here (see
+  `init/init.mainline.qcom.rc`). It then reports no RPMB device and fails
+  every RPMB request (`rpmb read operation on invalid RPMB device`).
+- On UFS it also reads the device descriptors with a downstream ufshcd
+  query ioctl. With a link in place that fails, its init fails, and
+  `qseecomd` starts no listener at all.
+
+`librpmb_mainline` from `hardware/mainline/qcom/libraries/librpmb`
+replaces it on UFS. It installs as `librpmb.so` and needs nothing from
+the kernel beyond `CONFIG_CHR_DEV_SG`. Its README has the listener
+protocol. eMMC is not supported yet.
 
 ## Related
 
